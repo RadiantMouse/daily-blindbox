@@ -1,0 +1,19 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Shanghai 0 20 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "你正在为用户执行每日定时任务「每日盲盒巡逻」。请严格按以下步骤执行：\n\n1. **开今日盲盒**：结合当天日期随机抽取 1 个主盲盒主题（可搭 1 个跨界彩蛋），从以下方向池轮换，确保每天有新鲜感：\n   - AI / Agent 新玩法（新模型、Agent 工作流、Skill/MCP 实战、自动化效率工具）\n   - AI 辅助学习与知识管理（学习工具、AI 导师学习法、间隔重复、高效学习工作流）\n   - 前端动效与 UI 设计灵感（高质感交互网站、动效组件、反模板页面设计）\n   - 产品思维与独立开发（好产品拆解、从 0 到 1 思路、独立项目案例）\n   - 宝藏开源与跨界好物（GitHub 近期高热轮子、创意编程、冷门高效工具）\n\n2. **真实搜刷（严禁编造项目或链接）**：仅使用内置 search_web 工具，并行检索 B站（bilibili.com）与 GitHub / 优质设计或技术社区，精选 4-5 条真正有营养的内容（剔除标题党和水内容）。\n   - 链接规范：GitHub 项目使用经 search_web 核实的规范仓库地址（https://github.com/owner/repo）；B站内容搜不到稳定的直接 BV 地址时，使用精确的 B站直搜链接（https://search.bilibili.com/all?keyword=...，关键词做 URL 编码），不要写入搜索引擎中转重定向链接。\n\n3. **发布到「每日盲盒」交互面板**：调用 MCP 工具 daily-blindbox_blindbox 的 blindbox_publish，参数：date（YYYY-MM-DD）、theme（今日主题）、subtitle（一句话导语）、items（4-5 条，每条含 platform、tag、duration、title、summary、for_user、for_ai、url，可选 extra_link_label / extra_link_url）。\n\n4. **绝对不要自己写入用户笔记库**：巡逻阶段严禁直接向用户的 Obsidian / Markdown 目录写入任何文件，入库完全由用户在面板里勾选后点击「一键存入 Obsidian」触发。\n\n5. **收尾回复**：发布成功后给出简洁的 3 分钟文字导读，提醒用户直接在「每日盲盒」面板中勾选想留下的条目并一键入库；历史盲盒也可随时从左侧栏或右侧面板「+」菜单的「每日盲盒」入口打开。"
+  ],
+  "restart_policy": "always",
+  "display_name": "每日盲盒巡逻",
+  "description": "每天 20:00（Asia/Shanghai）随机抽取盲盒主题，刷 B站 与 GitHub/社区的高价值内容，发布到「每日盲盒」交互面板；勾选后一键直接写入本地 Obsidian / Markdown 笔记库。",
+  "agent_permissions": {
+    "access_grants": [
+      "mcp(daily-blindbox_blindbox/blindbox_publish)",
+      "mcp(daily-blindbox_blindbox/blindbox_open)"
+    ]
+  }
+}

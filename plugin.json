@@ -1,0 +1,12 @@
+{
+  "name": "daily-blindbox",
+  "displayName": "每日盲盒巡逻 (Daily Blindbox)",
+  "version": "1.1.0",
+  "description": "Antigravity 原生 MCP App 可视化信息盲盒插件：支持定时或手动刷 B站 / GitHub / 设计与学习社区精选，在交互面板中筛选、写备注，勾选后一键直接写入本地 Obsidian / Markdown 笔记库，告别手动复制粘贴。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开每日盲盒面板",
+    "帮我开一盒关于「AI 高效学习工具」的盲盒",
+    "帮我把每日盲盒的笔记保存路径改成我的 Obsidian 仓库，并设置每天晚上 20:00 自动巡逻"
+  ]
+}
